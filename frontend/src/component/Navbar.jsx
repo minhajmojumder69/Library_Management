@@ -36,6 +36,9 @@ const Navbar = () => {
             <li>
               <Link to={'/browse_books'}>Browse Books</Link>
             </li>
+            <li>
+              <Link to={'/reserve/my'}>My Reserve</Link>
+            </li>
           </ul>
         </div>
         <a className="btn btn-ghost text-xl">daisyUI</a>
@@ -49,7 +52,7 @@ const Navbar = () => {
             <Link to={'/browse_books'}>Browse Books</Link>
           </li>
           <li>
-            <Link to={'/browse_books'}>My Reserve</Link>
+            <Link to={'/reserve/my'}>My Reserve</Link>
           </li>
         </ul>
       </div>

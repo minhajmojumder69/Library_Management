@@ -4,9 +4,23 @@ import { AuthContext } from "../context/AuthProvider";
 
 const MyReserve =  () => {
     const [myReserve,setMyReserve] = useState([])
-
     const {token} = useContext(AuthContext)
-    useEffect(()=>{
+
+    const cancelReserve = async (id)=>{
+        const res = await fetch(`${baseUrl}/reserve/cancel/${id}`,
+            {
+                method:'DELETE',
+                headers:{
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        )
+        const data = await res.json()
+        alert(data.message)
+        fetchReservation()
+    }
+
+    const fetchReservation = ()=>{
         fetch(`${baseUrl}/reserve/my`,
             {
 
@@ -18,6 +32,11 @@ const MyReserve =  () => {
         .then(res=> res.json())
         .then(data=> setMyReserve(data))
         .catch(err=> console.log(err))
+    }
+
+    useEffect(()=>{
+        if(!token) return
+        fetchReservation()
     },[token])
 
     console.log(myReserve)
@@ -79,6 +98,7 @@ const MyReserve =  () => {
                                 </span>
 
                             </div>
+                            <button onClick={()=> cancelReserve(reserve.id)} className="btn btn-error w-full sm:w-auto px-8">Cancel</button>
 
                         </div>
                     </div>
